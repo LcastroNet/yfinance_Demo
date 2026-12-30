@@ -4,6 +4,9 @@ import matplotlib.dates as mdates
 import matplotlib.units as munits
 import matplotlib.pyplot as plt
 import numpy as np
+import re
+
+
 
 
 def Get_data(file_name):
@@ -52,14 +55,12 @@ def Get_data(file_name):
     return Dates, closing_price, high_price, low_price, opening_price,volume
 
 
-
-
 Dates, closing_price, high_price, low_price, opening_price,volume = Get_data('SPY_history.csv');
 
-#X = Dates
-#Y = Closing prices
-fig, ax = plt.subplots(figsize=(5.4, 2), layout='constrained')
 
-time = np.arange(Dates, dtype='datetime64[D]');
-x = np.arange(len(time));
-ax.plot(time, x)
+def Dates_each(List):
+    year = []
+    month = []
+    day = []
+
+Dates_each(Dates);
