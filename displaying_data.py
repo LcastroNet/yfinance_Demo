@@ -1,7 +1,9 @@
 import csv 
 import sys
+
 import matplotlib.dates as mdates
 import matplotlib.units as munits
+
 import matplotlib.pyplot as plt
 import numpy as np
 import re
@@ -55,9 +57,6 @@ def Get_data(file_name):
     return Dates, closing_price, high_price, low_price, opening_price,volume
 
 
-Dates, closing_price, high_price, low_price, opening_price,volume = Get_data('SPY_history.csv');
-
-
 def Dates_List(list):
     #Declaration of list
     year = []
@@ -81,6 +80,22 @@ def Dates_List(list):
     return day, month, year
 
 
+
+
+Dates, closing_price, high_price, low_price, opening_price,volume = Get_data('SPY_history.csv');
+
+
+
+
+
+
 day, month, year = Dates_List(Dates)
 
-#print(year)
+print (len(year))
+print(len(closing_price))
+
+plt.scatter(closing_price,year, color='blue',marker='o')
+plt.xlabel('closing price')
+plt.ylabel('year')
+plt.title('Scatter Plot Example')
+plt.show()
