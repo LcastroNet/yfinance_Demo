@@ -58,9 +58,29 @@ def Get_data(file_name):
 Dates, closing_price, high_price, low_price, opening_price,volume = Get_data('SPY_history.csv');
 
 
-def Dates_each(List):
+def Dates_List(list):
+    #Declaration of list
     year = []
     month = []
     day = []
 
-Dates_each(Dates);
+    for x in range(len(list)):
+
+        #Write date list value to variable (text)
+        text = list[x]
+
+        #Find symbol in the variable
+        array = re.findall(r'[0-9]+', text)
+
+        for a in array:
+            #Append value to each list
+            year.append(int(array[0]));
+            month.append(int(array[1]));
+            day.append(int(array[2]));
+    
+    return day, month, year
+
+
+day, month, year = Dates_List(Dates)
+
+#print(year)
